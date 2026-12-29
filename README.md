@@ -66,5 +66,7 @@ Mở 3 terminal từ file project
 
 ## Thể hiện kết quả
    Có filep ayless_data_120s.txt chứa data để chạy đồ thị collab. 
+   
    t    ->    time_3
+   
    mbps ->    utilization_mbps
