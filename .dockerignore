@@ -1,0 +1,7 @@
+.git
+__pycache__
+*.pyc
+*.png
+*.csv
+*.txt
+!requirements.txt
