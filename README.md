@@ -39,20 +39,23 @@ docker run -it --rm -p 6653:6653 -v "$(pwd):/home/sdn/project" payless-ryu
 ```
 
 ## Thứ tự chạy mô phỏng (3 Terminal)
+Mở 3 terminal từ file project
 1. **Terminal 1 — Ryu Controller:**
    ```bash
-   source ~/ryu-env/bin/activate
    cd /home/sdn/project
+   source ~/ryu-env/bin/activate
    ryu-manager payless_controller.py
    ```
 2. **Terminal 2 — Mininet Topo:**
    ```bash
+   source ~/ryu-env/bin/activate
    sudo mn -c && sudo killall iperf3 2>/dev/null || true
    sudo python3 /home/sdn/project/payless_topo.py
    ```
    Chờ `pingAll` xong, dừng ở dấu nhắc `mininet>` và Terminal 1 báo đủ 7 switch kết nối (`dpid=1` đến `dpid=7`).
 3. **Terminal 3 — Phát lưu lượng `iperf3`:**
    ```bash
+   source ~/ryu-env/bin/activate
    sudo python3 /home/sdn/project/payless_traffic.py
    ```
 4. **Xuất CSV & vẽ biểu đồ:**
@@ -61,6 +64,7 @@ docker run -it --rm -p 6653:6653 -v "$(pwd):/home/sdn/project" payless-ryu
    python3 /home/sdn/project/plot_utilization.py
    ```
 
-## Tùy chọn chạy bằng máy ảo đóng gói sẵn (`.ova`)
-- Link tải máy ảo: *(dán link Google Drive/OneDrive file `.ova` vào đây nếu có)*
-- Tài khoản đăng nhập máy ảo: `sdn` *(không ghi mật khẩu lên repository công khai)*
+## Thể hiện kết quả
+   Có filep ayless_data_120s.txt chứa data để chạy đồ thị collab. 
+   t    ->    time_3
+   mbps ->    utilization_mbps
